@@ -363,6 +363,53 @@ body{font-family:'Cairo','Segoe UI',sans-serif;-webkit-font-smoothing:antialiase
   .foot{font-size:9.5px;flex-wrap:wrap;gap:6px}
 }
 
+/* ===== Quran: listen, hifz schedule, revision ===== */
+.qsec{grid-column:1/-1;direction:rtl}
+.qgrid{display:grid;grid-template-columns:1.45fr 1fr .95fr;gap:16px;align-items:start}
+.qbox{min-width:0}
+.qsub{font-size:10px;color:var(--dim);font-weight:700;margin-bottom:8px}
+.qlist{display:flex;flex-direction:column;gap:7px}
+.qhrow{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;border:1px solid var(--tile-line);background:var(--tile-bg);cursor:pointer;transition:border-color .18s,box-shadow .18s}
+.qhrow:hover{border-color:var(--line-2)}
+.qhrow .qd{font-size:10px;color:var(--dim);min-width:80px;flex:0 0 auto}
+.qhrow .qr{font-size:12.5px;font-weight:700;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qhrow .qchip{margin-inline-start:auto;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:999px;flex:0 0 auto}
+.qchip.done{color:var(--good);background:var(--good-bg);border:1px solid var(--good-line)}
+.qchip.today{color:var(--accent);background:var(--accent-glow);border:1px solid var(--accent)}
+.qchip.ahead{color:var(--dim);background:var(--chip-bg);border:1px solid var(--chip-line)}
+.qhrow.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent-glow),0 10px 22px var(--accent-glow)}
+.qhrow.today .qr{color:var(--accent)}
+.qhrow.sel{border-color:var(--accent)}
+.qrevrow{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:11px;border:1px solid var(--tile-line);background:var(--tile-bg);cursor:pointer}
+.qrevrow .qchk{width:17px;height:17px;border-radius:999px;border:1.5px solid var(--chk-line);display:grid;place-items:center;font-size:10px;color:transparent;flex:0 0 auto}
+.qrevrow.done .qchk{background:var(--good);border-color:var(--good);color:var(--on-accent)}
+.qrevrow .qpart{font-size:11px;font-weight:700;min-width:44px}
+.qrevrow .qrr{font-size:10.5px;color:var(--dim);margin-inline-start:auto}
+.qrevrow.done{opacity:.7}
+.qplayer{display:flex;flex-direction:column;gap:9px;border:1px solid var(--tile-line);background:var(--tile-bg);border-radius:14px;padding:12px}
+.qnow{font-size:12.5px;font-weight:700;text-align:center;min-height:18px}
+.qctl{display:flex;align-items:center;justify-content:center;gap:10px}
+.qbtn{width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--txt);display:grid;place-items:center;cursor:pointer}
+.qbtn svg{width:15px;height:15px}
+.qbtn.main{width:46px;height:46px;background:var(--accent);border-color:transparent;color:var(--on-accent);box-shadow:0 8px 20px var(--accent-glow)}
+.qbtn.main svg{width:18px;height:18px}
+.qbar{height:5px;border-radius:999px;background:var(--track);overflow:hidden}
+.qbar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease}
+.qmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:9.5px;color:var(--dim)}
+.qsel{font:inherit;font-size:9.5px;color:var(--txt);background:var(--chip-bg);border:1px solid var(--chip-line);border-radius:8px;padding:3px 5px;max-width:132px}
+.qhint{font-size:9.5px;color:var(--dim);text-align:center;min-height:12px}
+@media (max-width:1180px){
+  .qgrid{grid-template-columns:1fr;gap:12px}
+  .qsec{order:9}
+}
+@media (max-width:520px){
+  .qhrow .qd{min-width:66px;font-size:9.5px}
+  .qhrow .qr{font-size:11.5px}
+  .qplayer{padding:10px}
+}
+
+.qrevrow .qpg{color:var(--dim);opacity:.65;font-size:9px;margin-inline-start:4px}
+
 </style>
 </head>
 <body>
@@ -471,6 +518,33 @@ body{font-family:'Cairo','Segoe UI',sans-serif;-webkit-font-smoothing:antialiase
         <div class="bagline" id="bagLine" style="margin-top:7px;font-size:10px;color:var(--gold-dim)">الحقيبة: فاضية — أول حاجة تشتريها تظهر هنا</div>
       </section>
     </aside>
+
+    <!-- FULL WIDTH: listen to the Quran -->
+    <section class="card sec qsec" id="secQuran">
+      <div class="sec-h"><span class="ic">◍</span><span class="t">اسمع القرآن</span><span class="c" id="qHead">حفظ ومراجعة</span></div>
+      <div class="qgrid">
+        <div class="qbox">
+          <div class="qsub">جدول الحفظ</div>
+          <div class="qlist" id="qHifz"></div>
+        </div>
+        <div class="qbox">
+          <div class="qsub">مراجعة اليوم — بعد الفرائض</div>
+          <div class="qlist" id="qRev"></div>
+        </div>
+        <div class="qbox qplayer">
+          <div class="qsub">تشغيل</div>
+          <div class="qnow" id="qNow">—</div>
+          <div class="qctl">
+            <button class="qbtn" id="qPrev" type="button" aria-label="الآية السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="qbtn main" id="qPlay" type="button" aria-label="تشغيل"><svg id="qPlayIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button>
+            <button class="qbtn" id="qNext" type="button" aria-label="الآية التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="qbar"><i id="qProg"></i></div>
+          <div class="qmeta"><span id="qAyah">—</span><select id="qReciter" class="qsel" aria-label="القارئ"></select></div>
+          <div class="qhint" id="qHint">دوس ▶ لتشغيل نطاق اليوم</div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <div class="foot">
@@ -481,6 +555,8 @@ body{font-family:'Cairo','Segoe UI',sans-serif;-webkit-font-smoothing:antialiase
 
 
 <script>
+var SURAHS=[["الفاتحة", 7, 1], ["البقرة", 286, 8], ["آل عمران", 200, 294], ["النساء", 176, 494], ["المائدة", 120, 670], ["الأنعام", 165, 790], ["الأعراف", 206, 955], ["الأنفال", 75, 1161], ["التوبة", 129, 1236], ["يونس", 109, 1365], ["هود", 123, 1474], ["يوسف", 111, 1597], ["الرعد", 43, 1708], ["إبراهيم", 52, 1751], ["الحجر", 99, 1803], ["النحل", 128, 1902], ["الإسراء", 111, 2030], ["الكهف", 110, 2141], ["مريم", 98, 2251], ["طه", 135, 2349], ["الأنبياء", 112, 2484], ["الحج", 78, 2596], ["المؤمنون", 118, 2674], ["النور", 64, 2792], ["الفرقان", 77, 2856], ["الشعراء", 227, 2933], ["النمل", 93, 3160], ["القصص", 88, 3253], ["العنكبوت", 69, 3341], ["الروم", 60, 3410], ["لقمان", 34, 3470], ["السجدة", 30, 3504], ["الأحزاب", 73, 3534], ["سبإ", 54, 3607], ["فاطر", 45, 3661], ["يسٓ", 83, 3706], ["الصافات", 182, 3789], ["صٓ", 88, 3971], ["الزمر", 75, 4059], ["غافر", 85, 4134], ["فصلت", 54, 4219], ["الشورى", 53, 4273], ["الزخرف", 89, 4326], ["الدخان", 59, 4415], ["الجاثية", 37, 4474], ["الأحقاف", 35, 4511], ["محمد", 38, 4546], ["الفتح", 29, 4584], ["الحجرات", 18, 4613], ["قٓ", 45, 4631], ["الذاريات", 60, 4676], ["الطور", 49, 4736], ["النجم", 62, 4785], ["القمر", 55, 4847], ["الرحمن", 78, 4902], ["الواقعة", 96, 4980], ["الحديد", 29, 5076], ["المجادلة", 22, 5105], ["الحشر", 24, 5127], ["الممتحنة", 13, 5151], ["الصف", 14, 5164], ["الجمعة", 11, 5178], ["المنافقون", 11, 5189], ["التغابن", 18, 5200], ["الطلاق", 12, 5218], ["التحريم", 12, 5230], ["الملك", 30, 5242], ["القلم", 52, 5272], ["الحاقة", 52, 5324], ["المعارج", 44, 5376], ["نوح", 28, 5420], ["الجن", 28, 5448], ["المزمل", 20, 5476], ["المدثر", 56, 5496], ["القيامة", 40, 5552], ["الإنسان", 31, 5592], ["المرسلات", 50, 5623], ["النبإ", 40, 5673], ["النازعات", 46, 5713], ["عبس", 42, 5759], ["التكوير", 29, 5801], ["الانفطار", 19, 5830], ["المطففين", 36, 5849], ["الانشقاق", 25, 5885], ["البروج", 22, 5910], ["الطارق", 17, 5932], ["الأعلى", 19, 5949], ["الغاشية", 26, 5968], ["الفجر", 30, 5994], ["البلد", 20, 6024], ["الشمس", 15, 6044], ["الليل", 21, 6059], ["الضحى", 11, 6080], ["الشرح", 8, 6091], ["التين", 8, 6099], ["العلق", 19, 6107], ["القدر", 5, 6126], ["البينة", 8, 6131], ["الزلزلة", 8, 6139], ["العاديات", 11, 6147], ["القارعة", 11, 6158], ["التكاثر", 8, 6169], ["العصر", 3, 6177], ["الهمزة", 9, 6180], ["الفيل", 5, 6189], ["قريش", 4, 6194], ["الماعون", 7, 6198], ["الكوثر", 3, 6205], ["الكافرون", 6, 6208], ["النصر", 3, 6214], ["المسد", 5, 6217], ["الإخلاص", 4, 6222], ["الفلق", 5, 6226], ["الناس", 6, 6231]];
+
 /* ===== System — live dashboard ===== */
 (function () {
   'use strict';
@@ -489,7 +565,7 @@ body{font-family:'Cairo','Segoe UI',sans-serif;-webkit-font-smoothing:antialiase
   var TICKS_KEY = 'system.ticks.v1';
   var THEME_KEY = 'system.theme';
 
-  var SEED = {"v": 1, "updated": "2026-12-23T06:39:42+02:00", "dayOne": "2026-11-21", "player": {"name": "محمد هشام", "xp": 1460, "hp": 100, "hpMax": 100}, "gold": 0, "levelSteps": [300, 600, 1000, 1500, 2200, 3000, 4000, 5500, 7500, 9500], "ranks": [{"n": "E", "xp": 0}, {"n": "D", "xp": 150}, {"n": "C", "xp": 350}, {"n": "B", "xp": 700}, {"n": "A", "xp": 1100}, {"n": "S", "xp": 1600}], "stats": [{"k": "str", "n": "القوة", "v": 160, "max": 600, "sub": "جيم · كورة · كارديو"}, {"k": "int", "n": "العقل", "v": 90, "max": 600, "sub": "مذاكرة · مشاريع"}, {"k": "spr", "n": "الروح", "v": 510, "max": 600, "sub": "صلوات · قرآن · بونص"}, {"k": "dis", "n": "الانضباط", "v": 550, "max": 600, "sub": "صحوة · كتّاب · دايت"}], "streaks": [{"k": "fajr", "n": "فجر", "count": 1, "best": 1, "task": "prayers"}, {"k": "gym", "n": "جيم", "count": 1, "best": 1, "task": "gym"}, {"k": "study", "n": "مذاكرة", "count": 1, "best": 1, "task": "study"}, {"k": "sleep", "n": "نوم قبل 11", "count": 1, "best": 1, "task": "wake"}], "boss": {"name": "الزعيم الأول", "from": "2026-12-23", "to": "2026-12-25", "reward": 150, "status": "running", "reqs": [{"t": "الفجر في وقته — 3 أيام", "n": 0, "of": 3, "task": "prayers"}, {"t": "الجيم — النهارده وبكرة", "n": 0, "of": 2, "task": "gym"}, {"t": "المذاكرة — النهارده وبكرة", "n": 0, "of": 2, "task": "study"}]}, "today": {"date": "2026-12-23", "tasks": [{"id": "wake", "t": "الصحوة", "time": "04:45", "s": "بدأت يومك قبل الفجر", "xp": 10, "bar": "dis", "done": true, "streak": "sleep"}, {"id": "prayers", "t": "الصلوات الخمس في وقتها", "s": "الجاي: الظهر 11:55 · الفجر كان 05:17", "xp": 10, "bar": "spr", "pips": 5, "pipsOn": 1, "done": false, "streak": "fajr"}, {"id": "quran", "t": "ورد القرآن — حفظ + مراجعة", "s": "حفظ: المدثر 1 ← القيامة 19 · مراجعة 5 أجزاء بعد الفرائض", "xp": 20, "bar": "spr", "done": false}, {"id": "study", "t": "المذاكرة", "time": "09:00 – 12:30", "s": "خمس فيديوهات · أول مشروع", "xp": 20, "bar": "int", "done": false, "streak": "study"}, {"id": "gym", "t": "الجيم", "time": "13:00", "s": "اليوم 4 — صدر وظهر وكتف", "xp": 30, "bar": "str", "done": false, "streak": "gym"}, {"id": "kuttab", "t": "الكتّاب", "s": "الأحد والثلاثاء والخميس — مش النهارده", "xp": 20, "bar": "spr", "done": false, "off": true}]}, "days": [{"d": 26, "net": -35}, {"d": 27, "net": -5}, {"d": 28, "net": 90}, {"d": 29, "net": 85}, {"d": 30, "net": 190}, {"d": 31, "net": -45}, {"d": 32, "net": 0}], "main": [{"n": "خطة القرآن", "tag": "حفظ ومراجعة", "pct": 75, "bar": "spr", "left": "فاضل 9 أيام", "s": "المرحلة الجاية: <b>الناس</b> · متأخر 6 صفحات عن خطة 28/12"}, {"n": "React", "tag": "فرونت اند", "pct": 73, "bar": "int", "left": "فاضل 9 أيام", "s": "المرحلة الجاية: <b>أول مشروع React</b> · بعدها Next.js"}, {"n": "التنشيف — 66 كجم", "tag": "الجسم", "pct": 69, "bar": "str", "left": "فاضل 9 أيام", "s": "القياس الجاي الأحد 27/12 · الهدف 66 كجم"}, {"n": "أول شغل من Outlier", "tag": "الشغل", "pct": 40, "bar": "gold", "left": "موقوف", "s": "عدّيت الفرز · مشروع Aether اتشال — مستني مشروع جديد"}], "side": [{"t": "ورقة CS311 — بخط إيدك", "due": "النهارده آخر يوم", "warn": true}, {"t": "وزن وقياس — مقارنة تحدي ربيع", "due": "الأحد 27/12"}, {"t": "موقع ورشة الحدادة — رد صاحب الورشة", "due": "مستني"}, {"t": "Day One — صورة اليوم", "due": "بالليل"}], "tavern": [{"id": "gaming", "n": "ساعة جيمنج زيادة", "s": "وقت زيادة من غير مقاطعة", "p": 12}, {"id": "delivery", "n": "أوردر دليفري", "s": "وجبة بره حساب الدايت", "p": 20}, {"id": "book", "n": "كتاب جديد", "s": "أي كتاب تختاره", "p": 15}, {"id": "cinema", "n": "فيلم في السينما", "s": "ليلة خروج", "p": 18}, {"id": "coffee", "n": "قهوة بره", "s": "قعدة بره البيت", "p": 5}, {"id": "rest", "n": "يوم راحة كامل", "s": "يوم من غير مهام", "p": 30}], "bag": []};
+  var SEED = {"v": 1, "updated": "2026-12-23T17:46:05+02:00", "dayOne": "2026-11-21", "player": {"name": "محمد هشام", "xp": 1460, "hp": 100, "hpMax": 100}, "gold": 0, "levelSteps": [300, 600, 1000, 1500, 2200, 3000, 4000, 5500, 7500, 9500], "ranks": [{"n": "E", "xp": 0}, {"n": "D", "xp": 150}, {"n": "C", "xp": 350}, {"n": "B", "xp": 700}, {"n": "A", "xp": 1100}, {"n": "S", "xp": 1600}], "stats": [{"k": "str", "n": "القوة", "v": 160, "max": 600, "sub": "جيم · كورة · كارديو"}, {"k": "int", "n": "العقل", "v": 90, "max": 600, "sub": "مذاكرة · مشاريع"}, {"k": "spr", "n": "الروح", "v": 510, "max": 600, "sub": "صلوات · قرآن · بونص"}, {"k": "dis", "n": "الانضباط", "v": 550, "max": 600, "sub": "صحوة · كتّاب · دايت"}], "streaks": [{"k": "fajr", "n": "فجر", "count": 1, "best": 1, "task": "prayers"}, {"k": "gym", "n": "جيم", "count": 1, "best": 1, "task": "gym"}, {"k": "study", "n": "مذاكرة", "count": 1, "best": 1, "task": "study"}, {"k": "sleep", "n": "نوم قبل 11", "count": 1, "best": 1, "task": "wake"}], "boss": {"name": "الزعيم الأول", "from": "2026-12-23", "to": "2026-12-25", "reward": 150, "status": "running", "reqs": [{"t": "الفجر في وقته — 3 أيام", "n": 0, "of": 3, "task": "prayers"}, {"t": "الجيم — النهارده وبكرة", "n": 0, "of": 2, "task": "gym"}, {"t": "المذاكرة — النهارده وبكرة", "n": 0, "of": 2, "task": "study"}]}, "today": {"date": "2026-12-23", "tasks": [{"id": "wake", "t": "الصحوة", "time": "04:45", "s": "بدأت يومك قبل الفجر", "xp": 10, "bar": "dis", "done": true, "streak": "sleep"}, {"id": "prayers", "t": "الصلوات الخمس في وقتها", "s": "الجاي: الظهر 11:55 · الفجر كان 05:17", "xp": 10, "bar": "spr", "pips": 5, "pipsOn": 1, "done": false, "streak": "fajr"}, {"id": "quran", "t": "ورد القرآن — حفظ + مراجعة", "s": "حفظ: المدثر 1 ← القيامة 19 · مراجعة 5 أجزاء بعد الفرائض", "xp": 20, "bar": "spr", "done": false}, {"id": "study", "t": "المذاكرة", "time": "09:00 – 12:30", "s": "خمس فيديوهات · أول مشروع", "xp": 20, "bar": "int", "done": false, "streak": "study"}, {"id": "gym", "t": "الجيم", "time": "13:00", "s": "اليوم 4 — صدر وظهر وكتف", "xp": 30, "bar": "str", "done": false, "streak": "gym"}, {"id": "kuttab", "t": "الكتّاب", "s": "الأحد والثلاثاء والخميس — مش النهارده", "xp": 20, "bar": "spr", "done": false, "off": true}]}, "days": [{"d": 26, "net": -35}, {"d": 27, "net": -5}, {"d": 28, "net": 90}, {"d": 29, "net": 85}, {"d": 30, "net": 190}, {"d": 31, "net": -45}, {"d": 32, "net": 0}], "main": [{"n": "خطة القرآن", "tag": "حفظ ومراجعة", "pct": 75, "bar": "spr", "left": "فاضل 9 أيام", "s": "المرحلة الجاية: <b>الناس</b> · متأخر 6 صفحات عن خطة 28/12"}, {"n": "React", "tag": "فرونت اند", "pct": 73, "bar": "int", "left": "فاضل 9 أيام", "s": "المرحلة الجاية: <b>أول مشروع React</b> · بعدها Next.js"}, {"n": "التنشيف — 66 كجم", "tag": "الجسم", "pct": 69, "bar": "str", "left": "فاضل 9 أيام", "s": "القياس الجاي الأحد 27/12 · الهدف 66 كجم"}, {"n": "أول شغل من Outlier", "tag": "الشغل", "pct": 40, "bar": "gold", "left": "موقوف", "s": "عدّيت الفرز · مشروع Aether اتشال — مستني مشروع جديد"}], "side": [{"t": "ورقة CS311 — بخط إيدك", "due": "النهارده آخر يوم", "warn": true}, {"t": "وزن وقياس — مقارنة تحدي ربيع", "due": "الأحد 27/12"}, {"t": "موقع ورشة الحدادة — رد صاحب الورشة", "due": "مستني"}, {"t": "Day One — صورة اليوم", "due": "بالليل"}], "tavern": [{"id": "gaming", "n": "ساعة جيمنج زيادة", "s": "وقت زيادة من غير مقاطعة", "p": 12}, {"id": "delivery", "n": "أوردر دليفري", "s": "وجبة بره حساب الدايت", "p": 20}, {"id": "book", "n": "كتاب جديد", "s": "أي كتاب تختاره", "p": 15}, {"id": "cinema", "n": "فيلم في السينما", "s": "ليلة خروج", "p": 18}, {"id": "coffee", "n": "قهوة بره", "s": "قعدة بره البيت", "p": 5}, {"id": "rest", "n": "يوم راحة كامل", "s": "يوم من غير مهام", "p": 30}], "bag": [], "quran": {"reciter": "ar.alafasy", "hifz": [{"date": "2026-12-23", "from_surah": 74, "from_ayah": 1, "to_surah": 75, "to_ayah": 19, "status": "today"}, {"date": "2026-12-24", "from_surah": 75, "from_ayah": 20, "to_surah": 79, "to_ayah": 46, "status": "ahead"}, {"date": "2026-12-25", "label": "تثبيت — مفيش حفظ جديد", "status": "ahead"}, {"date": "2026-12-26", "from_surah": 80, "from_ayah": 1, "to_surah": 85, "to_ayah": 22, "status": "ahead"}, {"date": "2026-12-27", "from_surah": 86, "from_ayah": 1, "to_surah": 96, "to_ayah": 19, "status": "ahead"}, {"date": "2026-12-28", "from_surah": 97, "from_ayah": 1, "to_surah": 114, "to_ayah": 6, "status": "ahead"}], "revision": [{"part": "الفجر", "range": "الإنسان 26 – النازعات 46", "pages": "580–584", "done": false}, {"part": "الظهر", "range": "عبس 1 – الانشقاق 25", "pages": "585–589", "done": false}, {"part": "العصر", "range": "البروج 1 – البلد 20", "pages": "590–594", "done": false}, {"part": "المغرب", "range": "الشمس 1 – العاديات 9", "pages": "595–599", "done": false}, {"part": "العشاء", "range": "العاديات 10 – الناس 6", "pages": "600–604", "done": false}]}};
   var WD = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   var MO = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
@@ -734,6 +810,7 @@ body{font-family:'Cairo','Segoe UI',sans-serif;-webkit-font-smoothing:antialiase
     $('footUpdated').innerHTML = up
       ? 'آخر تحديث <b>' + bdi(up.getDate() + ' ' + MO[up.getMonth()]) + '</b> · ' + bdi(('0' + up.getHours()).slice(-2) + ':' + ('0' + up.getMinutes()).slice(-2))
       : 'بيانات محفوظة';
+    try { renderQuran(st); } catch (e) { }
     document.getElementById('app').classList.remove('skel');
   }
 
@@ -838,6 +915,7 @@ body{font-family:'Cairo','Segoe UI',sans-serif;-webkit-font-smoothing:antialiase
       if (qp === 'dark' || qp === 'light') t = qp;
     } catch (e) { }
     applyTheme(t);
+    try { qInit(); } catch (e) { }
     try {
       var raw = localStorage.getItem(TICKS_KEY + '.' + SEED.today.date);
       if (raw) S.ticks = JSON.parse(raw) || {};
@@ -858,6 +936,175 @@ body{font-family:'Cairo','Segoe UI',sans-serif;-webkit-font-smoothing:antialiase
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () { }); });
     }
+  }
+
+
+  /* ---------- Quran: listen, hifz schedule, revision ---------- */
+  var RKEY = 'system.reciter', QKEY = 'system.rev.v1.';
+  var WD = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var MS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var RECITERS = [['ar.alafasy', 'مشاري العفاسي'], ['ar.husary', 'محمود خليفة الحصري'], ['ar.minshawi', 'محمد صديق المنشاوي']];
+  var Q = { sel: -1, list: [], i: 0, playing: false, audio: null, failed: false, rec: 'ar.alafasy' };
+
+  function qName(n) { var s = SURAHS[n - 1]; return s ? s[0] : ''; }
+  function qGlobal(s, a) { var t = SURAHS[s - 1]; return t ? t[2] + a - 1 : 0; }
+  function qAt(g) {
+    for (var i = SURAHS.length - 1; i >= 0; i--) if (SURAHS[i][2] <= g) return { s: i + 1, a: g - SURAHS[i][2] + 1 };
+    return { s: 1, a: g };
+  }
+  function qNum(n) { return '<bdi dir="ltr">' + n + '</bdi>'; }
+  function qLabel(h) {
+    if (h.label) return h.label;
+    var a = qName(h.from_surah), b = qName(h.to_surah);
+    if (h.from_surah === h.to_surah) return a + ' ' + qNum(h.from_ayah) + ' <span class="qarw">\u2190</span> ' + qNum(h.to_ayah);
+    return a + ' ' + qNum(h.from_ayah) + ' <span class="qarw">\u2190</span> ' + b + ' ' + qNum(h.to_ayah);
+  }
+  function qRangeHtml(str) {
+    var m = /^(.*?)\s+([0-9][0-9\u2013\u2014\-]*)$/.exec(String(str || ''));
+    return m ? (m[1] + ' <bdi dir="ltr">' + m[2] + '</bdi>') : String(str || '');
+  }
+  function qDay(d) {
+    var dt = new Date(d + 'T00:00:00');
+    if (isNaN(dt.getTime())) return d;
+    return WD[dt.getDay()] + ' <bdi dir="ltr">' + dt.getDate() + '</bdi> ' + MS[dt.getMonth()];
+  }
+  function qStatus(h, today) {
+    if (h.date === today) return 'today';
+    if (h.status === 'done' || h.date < today) return 'done';
+    return 'ahead';
+  }
+
+  function qPrevRange(q, idx) {
+    for (var i = idx; i >= 0; i--) if (q.hifz[i] && q.hifz[i].from_surah) return q.hifz[i];
+    return null;
+  }
+
+  function renderQuran(st) {
+    var q = st && st.quran; if (!q || !q.hifz) return;
+    var today = (st.today && st.today.date) || '';
+    var box = $('qHifz'), rev = $('qRev');
+    if (!box || !rev) return;
+    if (Q.sel < 0 || Q.sel >= q.hifz.length) {
+      var pick = 0;
+      for (var i = 0; i < q.hifz.length; i++) if (q.hifz[i].date === today) { pick = i; break; }
+      Q.sel = pick;
+      qSelect(pick, q);
+    }
+    box.innerHTML = '';
+    q.hifz.forEach(function (h, idx) {
+      var s = qStatus(h, today);
+      var row = el('div', 'qhrow ' + s + (idx === Q.sel ? ' sel' : ''));
+      row.innerHTML = '<span class="qd">' + qDay(h.date) + '</span>' +
+        '<span class="qr">' + qLabel(h) + '</span>' +
+        '<span class="qchip ' + s + '">' + (s === 'done' ? 'تم' : (s === 'today' ? 'النهاردة' : 'جاي')) + '</span>';
+      row.addEventListener('click', function () { qSelect(idx, q); });
+      box.appendChild(row);
+    });
+    var ticks = {};
+    try { ticks = JSON.parse(localStorage.getItem(QKEY + today) || '{}') || {}; } catch (e) { }
+    rev.innerHTML = '';
+    q.revision.forEach(function (r, i) {
+      var done = !!r.done || !!ticks[i];
+      var row = el('div', 'qrevrow' + (done ? ' done' : ''));
+      row.innerHTML = '<span class="qchk">✓</span><span class="qpart">' + r.part + '</span><span class="qrr">' + qRangeHtml(r.range) + (r.pages ? ' <span class="qpg">ص <bdi dir="ltr">' + r.pages + '</bdi></span>' : '') + '</span>';
+      row.addEventListener('click', function () {
+        var m = {};
+        try { m = JSON.parse(localStorage.getItem(QKEY + today) || '{}') || {}; } catch (e) { }
+        if (m[i]) delete m[i]; else m[i] = true;
+        try { localStorage.setItem(QKEY + today, JSON.stringify(m)); } catch (e) { }
+        renderQuran(st);
+      });
+      rev.appendChild(row);
+    });
+    if (q.reciter && !Q.recSaved) { Q.rec = q.reciter; var sel = $('qReciter'); if (sel) sel.value = q.reciter; }
+  }
+
+  function qSelect(idx, q) {
+    if (!q || !q.hifz[idx]) return;
+    Q.sel = idx;
+    var h = q.hifz[idx];
+    var src = h.from_surah ? h : qPrevRange(q, idx);
+    Q.list = [];
+    if (src) {
+      var a = qGlobal(src.from_surah, src.from_ayah), b = qGlobal(src.to_surah, src.to_ayah);
+      for (var g = a; g <= b && Q.list.length < 2000; g++) Q.list.push(g);
+    }
+    Q.i = 0; Q.failed = false;
+    var rows = document.querySelectorAll('#qHifz .qhrow');
+    for (var r = 0; r < rows.length; r++) rows[r].classList.toggle('sel', r === idx);
+    $('qNow').innerHTML = h.label ? h.label : (src ? qLabel(src) : '\u2014');
+    qPause();
+    qPaint();
+  }
+
+  function qPaint() {
+    var n = Q.list.length, g = Q.list[Q.i] || 0, p = g ? qAt(g) : null;
+    $('qAyah').innerHTML = n
+      ? 'آية <bdi dir="ltr">' + (Q.i + 1) + '</bdi> من <bdi dir="ltr">' + n + '</bdi>' + (p ? ' · ' + qName(p.s) + ' <bdi dir="ltr">' + p.a + '</bdi>' : '')
+      : '—';
+    $('qProg').style.width = n ? Math.round(((Q.i + (Q.playing ? 0.15 : 1)) / n) * 100) + '%' : '0%';
+    $('qPlayIcon').innerHTML = Q.playing
+      ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'
+      : '<path d="M8 5l11 7-11 7z"/>';
+    $('qHint').textContent = Q.failed
+      ? 'الصوت مش متاح دلوقتي — الجدول والمراجعة شغالين عادي'
+      : (Q.playing ? 'بيشتغل آية آية' : 'دوس ▶ لتشغيل نطاق اليوم');
+  }
+
+  function qLoad(autoplay) {
+    var g = Q.list[Q.i]; if (!g || !Q.audio) return;
+    Q.audio.src = 'https://cdn.islamic.network/quran/audio/128/' + (Q.rec || 'ar.alafasy') + '/' + g + '.mp3';
+    if (autoplay) {
+      var pr = Q.audio.play();
+      if (pr && pr.catch) pr.catch(function () { Q.playing = false; Q.failed = true; qPaint(); });
+    }
+    qPaint();
+  }
+  function qPlay() {
+    if (!Q.list.length) return;
+    if (!Q.audio) {
+      Q.audio = new Audio();
+      Q.audio.preload = 'auto';
+      Q.audio.addEventListener('ended', function () {
+        if (Q.i < Q.list.length - 1) { Q.i++; qLoad(true); }
+        else { Q.playing = false; Q.i = Q.list.length - 1; qPaint(); }
+      });
+      Q.audio.addEventListener('error', function () { Q.playing = false; Q.failed = true; qPaint(); });
+    }
+    Q.playing = true; Q.failed = false;
+    qLoad(true);
+  }
+  function qPause() {
+    Q.playing = false;
+    if (Q.audio) { try { Q.audio.pause(); } catch (e) { } }
+  }
+  function qToggle() { if (Q.playing) { qPause(); qPaint(); } else { qPlay(); } }
+  function qStep(d) {
+    if (!Q.list.length) return;
+    Q.i = Math.max(0, Math.min(Q.list.length - 1, Q.i + d));
+    if (Q.playing) qLoad(true); else { qPause(); qPaint(); }
+  }
+  function qInit() {
+    var sel = $('qReciter');
+    if (sel && !sel.options.length) {
+      RECITERS.forEach(function (r) {
+        var o = document.createElement('option'); o.value = r[0]; o.textContent = r[1]; sel.appendChild(o);
+      });
+      var saved = '';
+      try { saved = localStorage.getItem(RKEY) || ''; } catch (e) { }
+      if (saved) { Q.rec = saved; Q.recSaved = true; }
+      sel.value = Q.rec;
+      sel.addEventListener('change', function () {
+        Q.rec = sel.value;
+        try { localStorage.setItem(RKEY, sel.value); } catch (e) { }
+        Q.failed = false;
+        if (Q.playing) qLoad(true); else qPaint();
+      });
+    }
+    var pb = $('qPlay'), pv = $('qPrev'), nx = $('qNext');
+    if (pb) pb.addEventListener('click', qToggle);
+    if (pv) pv.addEventListener('click', function () { qStep(-1); });
+    if (nx) nx.addEventListener('click', function () { qStep(1); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
