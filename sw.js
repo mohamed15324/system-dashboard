@@ -1,5 +1,5 @@
-/* System dashboard — offline shell */
-var CACHE = 'system-v1';
+/* System dashboard — offline shell (network-first for the page itself) */
+var CACHE = 'system-v3';
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
@@ -14,6 +14,16 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var u = new URL(req.url);
   if (u.origin !== self.location.origin) return;   /* the data sheet and fonts stay live */
+  var isPage = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') > -1;
+  if (isPage) {
+    e.respondWith(
+      fetch(req).then(function (r) {
+        if (r && r.ok) { var cp = r.clone(); caches.open(CACHE).then(function (c) { c.put(req, cp); }); }
+        return r;
+      }).catch(function () { return caches.match(req).then(function (hit) { return hit || caches.match('./index.html'); }); })
+    );
+    return;
+  }
   e.respondWith(
     caches.match(req).then(function (hit) {
       if (hit) {
