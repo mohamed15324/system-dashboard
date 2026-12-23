@@ -1048,7 +1048,7 @@ var SURAHS=[["الفاتحة", 7, 1], ["البقرة", 286, 8], ["آل عمرا�
       : '<path d="M8 5l11 7-11 7z"/>';
     $('qHint').textContent = Q.failed
       ? 'الصوت مش متاح دلوقتي — الجدول والمراجعة شغالين عادي'
-      : (Q.playing ? 'بيشتغل آية آية' : 'دوس ▶ لتشغيل نطاق اليوم');
+      : (Q.playing ? 'بيشتغل آية آية' : (Q.gesture ? 'دوس ▶ مرة كمان للتشغيل' : 'دوس ▶ لتشغيل نطاق اليوم'));
   }
 
   function qLoad(autoplay) {
@@ -1056,7 +1056,12 @@ var SURAHS=[["الفاتحة", 7, 1], ["البقرة", 286, 8], ["آل عمرا�
     Q.audio.src = 'https://cdn.islamic.network/quran/audio/128/' + (Q.rec || 'ar.alafasy') + '/' + g + '.mp3';
     if (autoplay) {
       var pr = Q.audio.play();
-      if (pr && pr.catch) pr.catch(function () { Q.playing = false; Q.failed = true; qPaint(); });
+      if (pr && pr.catch) pr.catch(function (e) {
+        Q.playing = false;
+        if (e && e.name === 'NotAllowedError') { Q.gesture = true; }
+        else { Q.failed = true; }
+        qPaint();
+      });
     }
     qPaint();
   }
@@ -1069,9 +1074,14 @@ var SURAHS=[["الفاتحة", 7, 1], ["البقرة", 286, 8], ["آل عمرا�
         if (Q.i < Q.list.length - 1) { Q.i++; qLoad(true); }
         else { Q.playing = false; Q.i = Q.list.length - 1; qPaint(); }
       });
-      Q.audio.addEventListener('error', function () { Q.playing = false; Q.failed = true; qPaint(); });
+      Q.audio.addEventListener('error', function () {
+        Q.playing = false;
+        var code = Q.audio && Q.audio.error ? Q.audio.error.code : 0;
+        if (code === 1 || code === 0) { Q.gesture = true; } else { Q.failed = true; }
+        qPaint();
+      });
     }
-    Q.playing = true; Q.failed = false;
+    Q.playing = true; Q.failed = false; Q.gesture = false;
     qLoad(true);
   }
   function qPause() {
@@ -1084,6 +1094,13 @@ var SURAHS=[["الفاتحة", 7, 1], ["البقرة", 286, 8], ["آل عمرا�
     Q.i = Math.max(0, Math.min(Q.list.length - 1, Q.i + d));
     if (Q.playing) qLoad(true); else { qPause(); qPaint(); }
   }
+  window.__qState = function () {
+    return {
+      playing: Q.playing, i: Q.i, n: Q.list.length, sel: Q.sel, failed: Q.failed,
+      src: Q.audio ? Q.audio.currentSrc : '', t: Q.audio ? Q.audio.currentTime : 0,
+      rs: Q.audio ? Q.audio.readyState : 0, err: Q.audio && Q.audio.error ? Q.audio.error.code : 0
+    };
+  };
   function qInit() {
     var sel = $('qReciter');
     if (sel && !sel.options.length) {
