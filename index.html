@@ -1053,6 +1053,7 @@ var SURAHS=[["الفاتحة", 7, 1], ["البقرة", 286, 8], ["آل عمرا�
 
   function qLoad(autoplay) {
     var g = Q.list[Q.i]; if (!g || !Q.audio) return;
+    Q.switching = true;
     Q.audio.src = 'https://cdn.islamic.network/quran/audio/128/' + (Q.rec || 'ar.alafasy') + '/' + g + '.mp3';
     if (autoplay) {
       var pr = Q.audio.play();
@@ -1071,10 +1072,14 @@ var SURAHS=[["الفاتحة", 7, 1], ["البقرة", 286, 8], ["آل عمرا�
       Q.audio = new Audio();
       Q.audio.preload = 'auto';
       Q.audio.addEventListener('ended', function () {
+        if (!Q.playing) return;
         if (Q.i < Q.list.length - 1) { Q.i++; qLoad(true); }
         else { Q.playing = false; Q.i = Q.list.length - 1; qPaint(); }
       });
+      Q.audio.addEventListener('canplay', function () { Q.switching = false; });
+      Q.audio.addEventListener('playing', function () { Q.switching = false; Q.failed = false; });
       Q.audio.addEventListener('error', function () {
+        if (Q.switching) return;
         Q.playing = false;
         var code = Q.audio && Q.audio.error ? Q.audio.error.code : 0;
         if (code === 1 || code === 0) { Q.gesture = true; } else { Q.failed = true; }
