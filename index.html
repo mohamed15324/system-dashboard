@@ -411,6 +411,129 @@ body{font-family:'Cairo','Segoe UI',sans-serif;-webkit-font-smoothing:antialiase
 .qrevrow .qpg{color:var(--dim);opacity:.65;font-size:9px;margin-inline-start:4px}
 
 </style>
+<style>
+/* ===== shell + sidebar ===== */
+.shell{display:flex;gap:16px;align-items:flex-start;direction:rtl}
+.sb{flex:0 0 244px;padding:12px 12px 14px;position:sticky;top:12px}
+.sb-lbl{font-size:9.5px;font-weight:800;letter-spacing:.2em;color:var(--dim);margin:2px 8px 9px}
+.sbnav{display:flex;flex-direction:column;gap:5px}
+.sbi{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;border:1px solid transparent;
+  font-size:13px;font-weight:700;color:var(--txt);cursor:pointer;background:none;font-family:inherit;width:100%;text-align:right}
+.sbi .sic{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--chip-bg);border:1px solid var(--chip-line);color:var(--accent-2)}
+.sbi .sic svg{width:14px;height:14px}
+.sbi .sbadge{margin-inline-start:auto;font-size:9.5px;font-weight:900;direction:ltr;color:var(--accent-2);
+  background:var(--chip-bg);border:1px solid var(--chip-line);border-radius:999px;padding:1px 7px}
+.sbi:hover{border-color:var(--line-2)}
+.sbi.on{background:linear-gradient(90deg,var(--accent-glow),transparent 88%);border-color:var(--accent);
+  box-shadow:0 0 0 1px var(--accent-glow),0 12px 26px var(--accent-glow)}
+.sbi.on .sic{background:var(--accent);border-color:transparent;color:var(--on-accent);box-shadow:0 0 16px var(--accent-glow)}
+.sbi.on .snm{color:var(--accent-2);font-weight:800}
+.sb-sep{height:1px;background:var(--rule);margin:12px 6px}
+.sb-mini{padding:10px 11px;border-radius:13px;border:1px solid var(--tile-line);background:var(--tile-bg)}
+.sb-mini .m1{font-size:9px;letter-spacing:.16em;color:var(--dim);font-weight:800}
+.sb-mini .m2{font-size:13px;font-weight:900;margin-top:5px}
+.sb-mini .m3{font-size:10px;color:var(--boss-txt);margin-top:3px}
+.sb-foot{display:flex;align-items:center;gap:8px;margin-top:11px;padding:8px 10px;border-radius:11px;
+  border:1px solid var(--line);font-size:11px;color:var(--dim);cursor:pointer;background:none;font-family:inherit;width:100%}
+.sb-foot svg{width:14px;height:14px}
+.views{flex:1;min-width:0}
+.view{display:none}
+.view.on{display:block}
+@media (max-width:1180px){
+  .shell{display:block}
+  .sb{position:sticky;top:0;z-index:30;margin:0 0 12px;padding:8px 8px;display:flex;align-items:center;gap:8px;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px}
+  .sb-lbl,.sb-sep,.sb-mini,.sb-foot{display:none}
+  .sbnav{flex-direction:row;gap:8px;width:100%}
+  .sbi{width:auto;flex:0 0 auto;padding:8px 12px;font-size:12px;white-space:nowrap}
+  .sbi .sbadge{margin-inline-start:4px}
+}
+/* ===== gym ===== */
+.g-lbl{font-size:9.5px;font-weight:800;letter-spacing:.22em;color:var(--accent-2)}
+.g-hero{padding:16px 18px 16px;border-color:var(--line-2);background:linear-gradient(180deg,var(--day1),var(--day2))}
+.g-hero-top{display:flex;align-items:flex-start;gap:14px}
+.g-hname{font-size:25px;font-weight:900;line-height:1.15;margin-top:6px;text-shadow:0 0 24px var(--accent-glow)}
+.g-hmeta{font-size:11.5px;color:var(--dim);margin-top:6px}
+.g-badge{margin-inline-start:auto;text-align:center;padding:9px 15px;border-radius:15px;flex:0 0 auto;
+  border:1px solid var(--boss-line);background:var(--boss-chip)}
+.g-badge .n{font-size:19px;font-weight:900;color:var(--boss-txt);direction:ltr;line-height:1.1}
+.g-badge .l{font-size:9px;letter-spacing:.14em;color:var(--boss-dim);margin-top:2px}
+.g-prog{display:flex;align-items:center;gap:10px;margin-top:14px}
+.g-prog .l{font-size:10px;letter-spacing:.14em;color:var(--dim);font-weight:800;white-space:nowrap}
+.g-prog .track{flex:1}
+.g-prog .v{font-size:11.5px;font-weight:900;color:var(--num);direction:ltr}
+.g-tbl{display:flex;flex-direction:column}
+.g-tr{display:grid;grid-template-columns:minmax(0,1fr) 40px 44px 66px 46px 64px 92px 58px;gap:8px;align-items:center;
+  padding:9px 8px;border-top:1px solid var(--rule)}
+.g-tr:first-child{border-top:0}
+.g-th{padding:2px 8px 8px}
+.g-th>div{font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--dim);text-align:center}
+.g-th>div:first-child{text-align:right}
+.g-exn{font-size:12.5px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-exn small{display:block;font-size:9.5px;font-weight:600;color:var(--dim);margin-top:2px}
+.g-num{font-size:11.5px;font-weight:800;direction:ltr;text-align:center;color:var(--num)}
+.g-num.dim{color:var(--dim);font-weight:700}
+.g-wt{font-size:11.5px;font-weight:900;direction:ltr;text-align:center;color:var(--num);
+  border:1px solid var(--chip-line);background:var(--chip-bg);border-radius:999px;padding:3px 6px}
+.g-wt.none{color:var(--dim);background:none;border-style:dashed}
+.g-delta{font-size:10px;font-weight:900;direction:ltr;text-align:center;border-radius:999px;padding:2px 6px;border:1px solid transparent}
+.g-delta.up{color:var(--good);background:var(--good-bg);border-color:var(--good-line)}
+.g-delta.flat{color:var(--dim);background:var(--chip-bg);border-color:var(--chip-line)}
+.g-delta.down{color:var(--bad);background:var(--boss-chip);border-color:var(--boss-line)}
+.g-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.g-stat{padding:11px 12px;border-radius:14px;border:1px solid var(--tile-line);background:var(--tile-bg);text-align:right}
+.g-stat .v{font-size:19px;font-weight:900;line-height:1.1;direction:ltr;text-align:right}
+.g-stat .l{font-size:10px;color:var(--dim);margin-top:3px}
+.g-stat .v.good{color:var(--good)}
+.g-stat .v.bad{color:var(--bad)}
+.g-li{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid var(--rule);font-size:12px}
+.g-li:first-child{border-top:0;padding-top:2px}
+.g-li .n{font-weight:700}
+.g-li .s{font-size:9.5px;color:var(--dim);margin-top:2px;text-align:right}
+.g-li .v{margin-inline-start:auto;font-size:12px;font-weight:900;direction:ltr;color:var(--num)}
+.g-prow{display:grid;grid-template-columns:minmax(0,1.1fr) 84px minmax(0,1fr) 76px 60px;gap:12px;align-items:center;
+  padding:10px 8px;border-top:1px solid var(--rule)}
+.g-prow:first-child{border-top:0}
+.g-pn{font-size:12.5px;font-weight:700}
+.g-pn small{display:block;font-size:9.5px;color:var(--dim);font-weight:600;margin-top:2px;direction:ltr;text-align:right}
+.g-tag{font-size:9.5px;font-weight:800;text-align:center;border-radius:999px;padding:2px 8px;
+  border:1px solid var(--chip-line);background:var(--chip-bg);color:var(--accent-2)}
+.g-hpair{display:flex;flex-direction:column;gap:5px}
+.g-hb{display:flex;align-items:center;gap:8px}
+.g-hbt{position:relative;flex:1;height:7px;border-radius:999px;background:var(--track);border:1px solid var(--track-line);overflow:hidden}
+.g-hbt i{position:absolute;top:0;right:0;bottom:0;border-radius:999px;background:var(--zero)}
+.g-hbt i.b{background:linear-gradient(90deg,var(--xp1),var(--xp2));box-shadow:0 0 12px var(--xpglow)}
+.g-hbt i.bad{background:linear-gradient(90deg,var(--bad),var(--bad));box-shadow:0 0 12px rgba(255,122,89,.45)}
+.g-hb span{font-size:9px;font-weight:700;color:var(--dim);direction:ltr;width:20px;text-align:left;flex:0 0 auto}
+.g-pw{font-size:12.5px;font-weight:900;direction:ltr;text-align:center;color:var(--num)}
+.g-note{font-size:10px;color:var(--dim);margin-top:10px;text-align:left}
+@media (max-width:1180px){
+  .g-tr{grid-template-columns:minmax(0,1fr) repeat(7,auto)}
+}
+.g-mob{display:none}
+@media (max-width:760px){
+  .g-hname{font-size:20px}
+  .g-hero{padding:13px 14px}
+  .g-badge{padding:7px 11px}
+  .g-stats{grid-template-columns:1fr 1fr}
+  .g-tr.g-th{display:none}
+  .g-tr{display:block;padding:11px 10px;border-top:1px solid var(--rule)}
+  .g-tr .g-num,.g-tr .g-wt,.g-dd{display:none}
+  .g-tr .g-exn{white-space:normal;font-size:13px;font-weight:800}
+  .g-mob{display:flex;flex-wrap:wrap;align-items:center;gap:6px 13px;margin-top:8px}
+  .g-mob .gm{font-size:10px;color:var(--dim);font-weight:700;white-space:nowrap}
+  .g-mob .gm b{font-size:11.5px;color:var(--txt);font-weight:800;margin-inline-start:3px;display:inline-block}
+  .g-mob .gm.wt b{color:var(--num)}
+  .g-dm{display:inline-block}
+  .g-prow{grid-template-columns:1fr;gap:7px}
+  .g-prow .g-tag{justify-self:start}
+  .g-prow .g-delta{justify-self:start;width:fit-content}
+  .g-prow .g-pw{text-align:right}
+  .g-li{flex-wrap:wrap}
+}
+
+</style>
 </head>
 <body>
 <div class="frame" id="app" data-theme="light">
@@ -440,6 +563,24 @@ body{font-family:'Cairo','Segoe UI',sans-serif;-webkit-font-smoothing:antialiase
     <div class="daybox"><div class="n" id="daynum">33</div><div class="l">DAY</div></div>
   </header>
 
+  <div class="shell">
+    <aside class="sb card" id="sideNav">
+      <div class="sb-lbl">السكشنز</div>
+      <div class="sbnav">
+        <button class="sbi on" data-view="home" type="button"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.6 12 3l9 7.6V20a1 1 0 0 1-1 1h-5v-6.4H9V21H4a1 1 0 0 1-1-1z"/></svg></span><span class="snm">الرئيسية</span></button>
+        <button class="sbi" data-view="gym" type="button"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.2v5.6M7.4 7v10M16.6 7v10M20 9.2v5.6M7.4 12h9.2"/></svg></span><span class="snm">الجيم</span><span class="sbadge">2/5</span></button>
+        <button class="sbi" data-view="quran" type="button"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.4A2.4 2.4 0 0 1 6.9 3H20v15.2H6.9A2.4 2.4 0 0 0 4.5 20.6z"/><path d="M20 18.2V21H6.9"/><path d="M12 6.4v6M9.4 8.2h5.2"/></svg></span><span class="snm">القرآن</span></button>
+      </div>
+      <div class="sb-sep"></div>
+      <div class="sb-mini">
+        <div class="m1">الجلسة الجاية</div>
+        <div class="m2">اليوم 3 — أرجل</div>
+        <div class="m3">متأخرة 3 أيام</div>
+      </div>
+      <button class="sb-foot" id="themebtn2" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>الوضع الليلي</span></button>
+    </aside>
+    <div class="views">
+      <div class="view on" id="view-home">
   <div class="grid">
 
     <!-- LEFT: character -->
@@ -519,6 +660,12 @@ body{font-family:'Cairo','Segoe UI',sans-serif;-webkit-font-smoothing:antialiase
       </section>
     </aside>
 
+  </div>
+      </div>
+
+      <div class="view" id="view-gym"></div>
+
+      <div class="view" id="view-quran">
     <!-- FULL WIDTH: listen to the Quran -->
     <section class="card sec qsec" id="secQuran">
       <div class="sec-h"><span class="ic">◍</span><span class="t">اسمع القرآن</span><span class="c" id="qHead">حفظ ومراجعة</span></div>
@@ -545,6 +692,8 @@ body{font-family:'Cairo','Segoe UI',sans-serif;-webkit-font-smoothing:antialiase
         </div>
       </div>
     </section>
+      </div>
+    </div>
   </div>
 
   <div class="foot">
@@ -565,7 +714,7 @@ var SURAHS=[["الفاتحة", 7, 1], ["البقرة", 286, 8], ["آل عمرا�
   var TICKS_KEY = 'system.ticks.v1';
   var THEME_KEY = 'system.theme';
 
-  var SEED = {"v": 1, "updated": "2026-12-23T23:41:07+02:00", "dayOne": "2026-11-21", "player": {"name": "محمد هشام", "xp": 1465, "hp": 100, "hpMax": 100}, "gold": 1, "levelSteps": [300, 600, 1000, 1500, 2200, 3000, 4000, 5500, 7500, 9500], "ranks": [{"n": "E", "xp": 0}, {"n": "D", "xp": 150}, {"n": "C", "xp": 350}, {"n": "B", "xp": 700}, {"n": "A", "xp": 1100}, {"n": "S", "xp": 1600}], "stats": [{"k": "str", "n": "القوة", "v": 145, "max": 600, "sub": "جيم · كورة · كارديو"}, {"k": "int", "n": "العقل", "v": 80, "max": 600, "sub": "مذاكرة · مشاريع"}, {"k": "spr", "n": "الروح", "v": 580, "max": 600, "sub": "صلوات · قرآن · بونص"}, {"k": "dis", "n": "الانضباط", "v": 550, "max": 600, "sub": "صحوة · كتّاب · دايت"}], "streaks": [{"k": "fajr", "n": "فجر", "count": 1, "best": 1, "task": "prayers"}, {"k": "gym", "n": "جيم", "count": 0, "best": 1, "task": "gym"}, {"k": "study", "n": "مذاكرة", "count": 0, "best": 1, "task": "study"}, {"k": "sleep", "n": "نوم قبل 11", "count": 0, "best": 1, "task": "wake"}], "boss": {"name": "بداية قوية", "from": "2026-12-23", "to": "2026-12-25", "reward": 150, "status": "failed", "reqs": [{"t": "الفجر في وقته — 3 أيام", "n": 1, "of": 3, "task": "prayers"}, {"t": "الجيم — النهارده وبكرة", "n": 0, "of": 2, "task": "gym"}, {"t": "المذاكرة — النهارده وبكرة", "n": 0, "of": 2, "task": "study"}]}, "today": {"date": "2026-12-24", "tasks": [{"id": "fajr", "t": "الفجر", "s": "الفجر في وقته", "xp": 30, "bar": "spr", "done": false, "streak": "fajr"}, {"id": "prayers", "t": "الصلوات الخمس في وقتها", "s": "الخمس في وقتهم", "xp": 10, "bar": "spr", "pips": 5, "pipsOn": 0, "done": false}, {"id": "quran", "t": "ورد القرآن — حفظ + مراجعة", "s": "حفظ من عبس 1 إلى الانشقاق 25 · مراجعة من البقرة 38 إلى البقرة 83", "xp": 20, "bar": "spr", "done": false}, {"id": "study", "t": "المذاكرة", "time": "09:00 – 12:30", "s": "أول مشروع React", "xp": 20, "bar": "int", "done": false, "streak": "study"}, {"id": "gym", "t": "الجيم", "time": "13:00", "s": "اليوم 5 — رجل كامل", "xp": 30, "bar": "str", "done": false, "streak": "gym"}, {"id": "kuttab", "t": "الكتّاب", "s": "الخميس — يوم كتّاب", "xp": 20, "bar": "dis", "done": false, "streak": "kuttab"}]}, "days": [{"d": 27, "net": -5}, {"d": 28, "net": 90}, {"d": 29, "net": 85}, {"d": 30, "net": 190}, {"d": 31, "net": -45}, {"d": 32, "net": 0}, {"d": 33, "net": 5}], "main": [{"n": "خطة القرآن", "tag": "حفظ ومراجعة", "pct": 75, "bar": "spr", "left": "فاضل 9 أيام", "s": "المرحلة الجاية: <b>الناس</b> · متأخر 6 صفحات عن خطة 28/12"}, {"n": "React", "tag": "فرونت اند", "pct": 73, "bar": "int", "left": "فاضل 9 أيام", "s": "المرحلة الجاية: <b>أول مشروع React</b> · بعدها Next.js"}, {"n": "التنشيف — 66 كجم", "tag": "الجسم", "pct": 69, "bar": "str", "left": "فاضل 9 أيام", "s": "القياس الجاي الأحد 27/12 · الهدف 66 كجم"}, {"n": "أول شغل من Outlier", "tag": "الشغل", "pct": 40, "bar": "gold", "left": "موقوف", "s": "عدّيت الفرز · مشروع Aether اتشال — مستني مشروع جديد"}], "side": [{"t": "ورقة CS311 — بخط إيدك", "due": "النهارده آخر يوم", "warn": true}, {"t": "وزن وقياس — مقارنة تحدي ربيع", "due": "الأحد 27/12"}, {"t": "موقع ورشة الحدادة — رد صاحب الورشة", "due": "مستني"}, {"t": "Day One — صورة اليوم", "due": "بالليل"}], "tavern": [{"id": "gaming", "n": "ساعة جيمنج زيادة", "s": "وقت زيادة من غير مقاطعة", "p": 12}, {"id": "delivery", "n": "أوردر دليفري", "s": "وجبة بره حساب الدايت", "p": 20}, {"id": "book", "n": "كتاب جديد", "s": "أي كتاب تختاره", "p": 15}, {"id": "cinema", "n": "فيلم في السينما", "s": "ليلة خروج", "p": 18}, {"id": "coffee", "n": "قهوة بره", "s": "قعدة بره البيت", "p": 5}, {"id": "rest", "n": "يوم راحة كامل", "s": "يوم من غير مهام", "p": 30}], "bag": [], "quran": {"reciter": "ar.alafasy", "hifz": [{"date": "2026-12-23", "from_surah": 77, "from_ayah": 1, "to_surah": 79, "to_ayah": 46, "status": "done"}, {"date": "2026-12-24", "from_surah": 80, "from_ayah": 1, "to_surah": 84, "to_ayah": 25, "status": "today"}, {"date": "2026-12-25", "label": "تثبيت — مفيش حفظ جديد", "status": "ahead"}, {"date": "2026-12-26", "from_surah": 85, "from_ayah": 1, "to_surah": 90, "to_ayah": 20, "status": "ahead"}, {"date": "2026-12-27", "from_surah": 91, "from_ayah": 1, "to_surah": 100, "to_ayah": 9, "status": "ahead"}, {"date": "2026-12-28", "from_surah": 100, "from_ayah": 10, "to_surah": 114, "to_ayah": 6, "status": "ahead"}], "revision": [{"part": "2/5", "range": "من البقرة 38 إلى البقرة 83", "pages": "7–12", "done": false}]}};
+  var SEED = {"v": 1, "updated": "2026-12-23T23:41:07+02:00", "dayOne": "2026-11-21", "player": {"name": "محمد هشام", "xp": 1465, "hp": 100, "hpMax": 100}, "gold": 1, "levelSteps": [300, 600, 1000, 1500, 2200, 3000, 4000, 5500, 7500, 9500], "ranks": [{"n": "E", "xp": 0}, {"n": "D", "xp": 150}, {"n": "C", "xp": 350}, {"n": "B", "xp": 700}, {"n": "A", "xp": 1100}, {"n": "S", "xp": 1600}], "stats": [{"k": "str", "n": "القوة", "v": 145, "max": 600, "sub": "جيم · كورة · كارديو"}, {"k": "int", "n": "العقل", "v": 80, "max": 600, "sub": "مذاكرة · مشاريع"}, {"k": "spr", "n": "الروح", "v": 580, "max": 600, "sub": "صلوات · قرآن · بونص"}, {"k": "dis", "n": "الانضباط", "v": 550, "max": 600, "sub": "صحوة · كتّاب · دايت"}], "streaks": [{"k": "fajr", "n": "فجر", "count": 1, "best": 1, "task": "prayers"}, {"k": "gym", "n": "جيم", "count": 0, "best": 1, "task": "gym"}, {"k": "study", "n": "مذاكرة", "count": 0, "best": 1, "task": "study"}, {"k": "sleep", "n": "نوم قبل 11", "count": 0, "best": 1, "task": "wake"}], "boss": {"name": "بداية قوية", "from": "2026-12-23", "to": "2026-12-25", "reward": 150, "status": "failed", "reqs": [{"t": "الفجر في وقته — 3 أيام", "n": 1, "of": 3, "task": "prayers"}, {"t": "الجيم — النهارده وبكرة", "n": 0, "of": 2, "task": "gym"}, {"t": "المذاكرة — النهارده وبكرة", "n": 0, "of": 2, "task": "study"}]}, "today": {"date": "2026-12-24", "tasks": [{"id": "fajr", "t": "الفجر", "s": "الفجر في وقته", "xp": 30, "bar": "spr", "done": false, "streak": "fajr"}, {"id": "prayers", "t": "الصلوات الخمس في وقتها", "s": "الخمس في وقتهم", "xp": 10, "bar": "spr", "pips": 5, "pipsOn": 0, "done": false}, {"id": "quran", "t": "ورد القرآن — حفظ + مراجعة", "s": "حفظ من عبس 1 إلى الانشقاق 25 · مراجعة من البقرة 38 إلى البقرة 83", "xp": 20, "bar": "spr", "done": false}, {"id": "study", "t": "المذاكرة", "time": "09:00 – 12:30", "s": "أول مشروع React", "xp": 20, "bar": "int", "done": false, "streak": "study"}, {"id": "gym", "t": "الجيم", "time": "13:00", "s": "اليوم 3 — أرجل", "xp": 30, "bar": "str", "done": false, "streak": "gym"}, {"id": "kuttab", "t": "الكتّاب", "s": "الخميس — يوم كتّاب", "xp": 20, "bar": "dis", "done": false, "streak": "kuttab"}]}, "days": [{"d": 27, "net": -5}, {"d": 28, "net": 90}, {"d": 29, "net": 85}, {"d": 30, "net": 190}, {"d": 31, "net": -45}, {"d": 32, "net": 0}, {"d": 33, "net": 5}], "main": [{"n": "خطة القرآن", "tag": "حفظ ومراجعة", "pct": 75, "bar": "spr", "left": "فاضل 9 أيام", "s": "المرحلة الجاية: <b>الناس</b> · متأخر 6 صفحات عن خطة 28/12"}, {"n": "React", "tag": "فرونت اند", "pct": 73, "bar": "int", "left": "فاضل 9 أيام", "s": "المرحلة الجاية: <b>أول مشروع React</b> · بعدها Next.js"}, {"n": "التنشيف — 66 كجم", "tag": "الجسم", "pct": 69, "bar": "str", "left": "فاضل 9 أيام", "s": "القياس الجاي الأحد 27/12 · الهدف 66 كجم"}, {"n": "أول شغل من Outlier", "tag": "الشغل", "pct": 40, "bar": "gold", "left": "موقوف", "s": "عدّيت الفرز · مشروع Aether اتشال — مستني مشروع جديد"}], "side": [{"t": "ورقة CS311 — بخط إيدك", "due": "النهارده آخر يوم", "warn": true}, {"t": "وزن وقياس — مقارنة تحدي ربيع", "due": "الأحد 27/12"}, {"t": "موقع ورشة الحدادة — رد صاحب الورشة", "due": "مستني"}, {"t": "Day One — صورة اليوم", "due": "بالليل"}], "tavern": [{"id": "gaming", "n": "ساعة جيمنج زيادة", "s": "وقت زيادة من غير مقاطعة", "p": 12}, {"id": "delivery", "n": "أوردر دليفري", "s": "وجبة بره حساب الدايت", "p": 20}, {"id": "book", "n": "كتاب جديد", "s": "أي كتاب تختاره", "p": 15}, {"id": "cinema", "n": "فيلم في السينما", "s": "ليلة خروج", "p": 18}, {"id": "coffee", "n": "قهوة بره", "s": "قعدة بره البيت", "p": 5}, {"id": "rest", "n": "يوم راحة كامل", "s": "يوم من غير مهام", "p": 30}], "bag": [], "quran": {"reciter": "ar.alafasy", "hifz": [{"date": "2026-12-23", "from_surah": 77, "from_ayah": 1, "to_surah": 79, "to_ayah": 46, "status": "done"}, {"date": "2026-12-24", "from_surah": 80, "from_ayah": 1, "to_surah": 84, "to_ayah": 25, "status": "today"}, {"date": "2026-12-25", "label": "تثبيت — مفيش حفظ جديد", "status": "ahead"}, {"date": "2026-12-26", "from_surah": 85, "from_ayah": 1, "to_surah": 90, "to_ayah": 20, "status": "ahead"}, {"date": "2026-12-27", "from_surah": 91, "from_ayah": 1, "to_surah": 100, "to_ayah": 9, "status": "ahead"}, {"date": "2026-12-28", "from_surah": 100, "from_ayah": 10, "to_surah": 114, "to_ayah": 6, "status": "ahead"}], "revision": [{"part": "2/5", "range": "من البقرة 38 إلى البقرة 83", "pages": "7–12", "done": false}]}};
   var WD = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   var MO = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
@@ -1139,6 +1288,258 @@ var SURAHS=[["الفاتحة", 7, 1], ["البقرة", 286, 8], ["آل عمرا�
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+</script>
+<script>
+(function(){
+  'use strict';
+  var GYM = {
+    next: 3, nextName: 'أرجل', carriedFrom: '21 ديسمبر', lateDays: 3,
+    cycle: {done: 2, total: 5}, last: '7 ديسمبر',
+    days: {
+      1: {name: 'ظهر وبايسبس', ex: [
+        {k:'cable_y', n:'Cable y raises', wu:2, s:3, r:'8-12', rir:'1-0', rest:'2-3'},
+        {k:'lat_pull', n:'Wide grip lat pulldown', wu:1, s:3, r:'8-12', rir:'1-0', rest:'2-3'},
+        {k:'kelso', n:'Kelso shrugs', wu:1, s:2, r:'6-10', rir:'1-0', rest:'2-3'},
+        {k:'tbar', n:'T bar machine', wu:2, s:1, r:'6-10', rir:'1-0', rest:'2-3'},
+        {k:'sa_row', n:'SA cable lat row', wu:1, s:2, r:'8-12', rir:'1-0', rest:'2-3'},
+        {k:'vshrug', n:'Vertical shrugs', wu:1, s:2, r:'6-12', rir:'1-0', rest:'2-3'},
+        {k:'rev_curl', n:'Cable reverse curl', wu:1, s:1, r:'8-12', rir:'1-0', rest:'1.5-2'},
+        {k:'abs', n:'Cable abs crunches', wu:1, s:2, r:'8-12', rir:'1-0', rest:'1.5-2'}
+      ]},
+      2: {name: 'صدر وذراع', ex: [
+        {k:'low_db', n:'Low incline DB press', wu:2, s:2, r:'5-10', rir:'1-0', rest:'2-3'},
+        {k:'hi_smith', n:'High incline smith press', wu:1, s:2, r:'6-12', rir:'1-0', rest:'2-3'},
+        {k:'flat_press', n:'Flat chest press machine', wu:2, s:1, r:'6-10', rir:'1-0', rest:'2-3'},
+        {k:'bayes', n:'Biceps bayesian curl', wu:1, s:2, r:'8-12', rir:'1-0', rest:'2-3'},
+        {k:'pushdown', n:'Rope triceps pushdown', wu:1, s:2, r:'8-12', rir:'1-0', rest:'2-3'},
+        {k:'db_inc_curl', n:'DB incline curl', wu:1, s:2, r:'6-10', rir:'1-0', rest:'1.5-2'},
+        {k:'rope_oh', n:'Rope overhead extension', wu:1, s:1, r:'8-12', rir:'1-0', rest:'1.5-2'},
+        {k:'decline_fly', n:'Decline fly machine', wu:1, s:2, r:'6-10', rir:'', rest:'1.5-2'}
+      ]},
+      3: {name: 'أرجل', ex: [
+        {k:'kelso', n:'Kelso shrugs', wu:2, s:1, r:'6-10', rir:'1-0', rest:'2-3'},
+        {k:'lat_pullover', n:'Cable lat pullover', wu:1, s:2, r:'8-12', rir:'1-0', rest:'2-3'},
+        {k:'leg_curl', n:'Seated leg curl', wu:1, s:3, r:'6-10', rir:'1-0', rest:'2-3'},
+        {k:'leg_press', n:'Leg press machine (selective)', wu:1, s:2, r:'6-10', rir:'1-0', rest:'2-3'},
+        {k:'adductors', n:'Adductors machine', wu:1, s:3, r:'8-12', rir:'1-0', rest:'2-3', skip:true},
+        {k:'calf', n:'Smith standing calf raises', wu:1, s:3, r:'10-12', rir:'1-0', rest:'1.5-2'},
+        {k:'lat_raise', n:'Lateral raises machine', wu:1, s:2, r:'6-10', rir:'1-0', rest:'1.5-2'},
+        {k:'abs', n:'Cable abs crunches', wu:1, s:2, r:'8-12', rir:'1-0', rest:'1.5-2'}
+      ]},
+      4: {name: 'صدر وظهر وكتف', ex: [
+        {k:'tbar', n:'T bar machine', wu:1, s:2, r:'6-10', rir:'1-0', rest:'2-3'},
+        {k:'chest_fly', n:'Chest fly machine', wu:1, s:3, r:'8-12', rir:'1-0', rest:'2-3'},
+        {k:'lat_pull', n:'Wide grip lat pulldown', wu:2, s:1, r:'8-12', rir:'1-0', rest:'2-3'},
+        {k:'hi_smith', n:'Smith high incline press', wu:1, s:1, r:'6-10', rir:'1-0', rest:'2-3'},
+        {k:'cg_row', n:'Close grip seated row', wu:1, s:2, r:'8-12', rir:'1-0', rest:'2-3'},
+        {k:'lat_raise', n:'Lateral raises machine', wu:1, s:3, r:'6-10', rir:'1-0', rest:'1.5-2'},
+        {k:'preacher', n:'DB preacher curl', wu:1, s:2, r:'8-12', rir:'1-0', rest:'1.5-2'},
+        {k:'pushdown', n:'Rope triceps pushdown', wu:1, s:2, r:'8-12', rir:'1-0', rest:'1.5-2'}
+      ]},
+      5: {name: 'أرجل كامل', ex: [
+        {k:'leg_curl', n:'Seated leg curl', wu:1, s:3, r:'8-12', rir:'1-0', rest:'2-3'},
+        {k:'hack_squat', n:'Hack squat machine', wu:1, s:2, r:'6-10', rir:'1-0', rest:'2-3'},
+        {k:'leg_ext', n:'Leg extension machine', wu:1, s:3, r:'8-12', rir:'1-0', rest:'2-3'},
+        {k:'adductors', n:'Adductors machine', wu:1, s:2, r:'8-12', rir:'1-0', rest:'2-3'},
+        {k:'hip_thrust', n:'Smith hip thrust', wu:1, s:2, r:'6-10', rir:'1-0', rest:'2-3'},
+        {k:'wrist', n:'Db wrist flexion', wu:1, s:2, r:'10-12', rir:'1-0', rest:'2-3'},
+        {k:'calf', n:'Smith standing calf raises', wu:1, s:3, r:'8-12', rir:'1-0', rest:'1.5-2'}
+      ]}
+    },
+    recs: [
+      {k:'cable_y', n:'Cable y raises', d:1, u:'pl', v:2, dt:'21/11'},
+      {k:'lat_pull', n:'Wide grip lat pulldown', d:1, u:'pl', v:9, dt:'21/11'},
+      {k:'kelso', n:'Kelso shrugs', d:1, u:'kg', v:35, dt:'21/11'},
+      {k:'tbar', n:'T bar machine', d:1, u:'kg', v:35, dt:'21/11'},
+      {k:'sa_row', n:'SA cable lat row', d:1, u:'pl', v:5, dt:'21/11'},
+      {k:'vshrug', n:'Vertical shrugs', d:1, u:'kg', v:25, dt:'21/11'},
+      {k:'rev_curl', n:'Cable reverse curl', d:1, u:'pl', v:5, dt:'21/11'},
+      {k:'abs', n:'Cable abs crunches', d:1, u:'pl', v:8, dt:'21/11'},
+      {k:'low_db', n:'Low incline DB press', d:2, u:'kg', v:20, dt:'5/12'},
+      {k:'hi_smith', n:'High incline smith press', d:2, u:'kg', v:20, dt:'5/12'},
+      {k:'flat_press', n:'Flat chest press machine', d:2, u:'kg', v:20, dt:'5/12'},
+      {k:'bayes', n:'Biceps bayesian curl', d:2, u:'pl', v:4, dt:'5/12'},
+      {k:'pushdown', n:'Rope triceps pushdown', d:2, u:'pl', v:8, dt:'5/12'},
+      {k:'db_inc_curl', n:'DB incline curl', d:2, u:'kg', v:10, dt:'5/12'},
+      {k:'rope_oh', n:'Rope overhead extension', d:2, u:'pl', v:5, dt:'5/12'},
+      {k:'decline_fly', n:'Decline fly machine', d:2, u:'pl', v:10, dt:'5/12'},
+      {k:'kelso', n:'Kelso shrugs', d:3, u:'kg', v:35, dt:'7/12'},
+      {k:'lat_pullover', n:'Cable lat pullover', d:3, u:'pl', v:8, dt:'7/12'},
+      {k:'leg_curl', n:'Seated leg curl', d:3, u:'pl', v:7, dt:'7/12'},
+      {k:'leg_press', n:'Leg press machine', d:3, u:'kg', v:60, dt:'7/12'},
+      {k:'calf', n:'Smith standing calf raises', d:3, u:'kg', v:30, dt:'7/12'},
+      {k:'lat_raise', n:'Lateral raises machine', d:3, u:'kg', v:10, dt:'7/12'},
+      {k:'abs', n:'Cable abs crunches', d:3, u:'pl', v:5, dt:'7/12'},
+      {k:'tbar', n:'T bar machine', d:4, u:'kg', v:40, dt:'9/12'},
+      {k:'chest_fly', n:'Chest fly machine', d:4, u:'pl', v:11, dt:'9/12'},
+      {k:'lat_pull', n:'Wide grip lat pulldown', d:4, u:'pl', v:9, dt:'9/12'},
+      {k:'hi_smith', n:'Smith high incline press', d:4, u:'kg', v:25, dt:'9/12'},
+      {k:'cg_row', n:'Close grip seated row', d:4, u:'pl', v:9, dt:'9/12'},
+      {k:'lat_raise', n:'Lateral raises machine', d:4, u:'kg', v:10, dt:'9/12'},
+      {k:'preacher', n:'DB preacher curl', d:4, u:'kg', v:10, dt:'9/12'},
+      {k:'pushdown', n:'Rope triceps pushdown', d:4, u:'pl', v:8, dt:'9/12'}
+    ],
+    sessions: [
+      {dt:'21/11', n:'اليوم 1 · ظهر وبايسبس', s:'الأوزان مسجلة'},
+      {dt:'5/12', n:'اليوم 2 · صدر وذراع', s:'الأوزان مسجلة'},
+      {dt:'7/12', n:'اليوم 3 · أرجل', s:'الأوزان مسجلة'},
+      {dt:'9/12', n:'اليوم 4 · صدر وظهر وكتف', s:'الأوزان مسجلة'},
+      {dt:'10/12', n:'اليوم 5 · أرجل كامل', s:'الأوزان مش مسجلة'},
+      {dt:'19/12', n:'اليوم 1 · ظهر وبايسبس', s:'الأوزان مش مسجلة'},
+      {dt:'20/12', n:'اليوم 2 · صدر وذراع', s:'الأوزان مش مسجلة'}
+    ]
+  };
+
+  function bdi(v){ return '<bdi dir="ltr">' + v + '</bdi>'; }
+  function unit(u, v){
+    if (u === 'kg') return v + ' كجم';
+    return v + ' ' + ((v >= 3 && v <= 10) ? 'بلاطات' : 'بلاطة');
+  }
+  var byKey = {};
+  GYM.recs.forEach(function(r){ (byKey[r.k] = byKey[r.k] || []).push(r); });
+
+  function rowsFor(dayNo){
+    var day = GYM.days[dayNo];
+    return day.ex.map(function(ex){
+      var arr = byKey[ex.k] || [], last = arr[arr.length - 1], prev = arr[arr.length - 2];
+      var wt = '—', cls = 'flat', label = 'أول مرة', none = true;
+      if (ex.skip) { wt = 'متخطي'; cls = 'flat'; label = '—'; }
+      else if (last) {
+        wt = unit(last.u, last.v); none = false;
+        if (prev) {
+          var d = last.v - prev.v;
+          if (d > 0) { cls = 'up'; label = '+' + d; }
+          else if (d < 0) { cls = 'down'; label = String(d); }
+          else { cls = 'flat'; label = 'ثابت'; }
+        }
+      } else { label = 'مش متسجل'; }
+      return {ex: ex, last: last, wt: wt, none: none, cls: cls, label: label};
+    });
+  }
+
+  function heroHtml(){
+    var pct = Math.round(GYM.cycle.done / GYM.cycle.total * 100);
+    var n = GYM.days[GYM.next].ex.length;
+    return '<section class="card g-hero">' +
+      '<div class="g-hero-top"><div>' +
+        '<div class="g-lbl">الجلسة الجاية</div>' +
+        '<div class="g-hname">اليوم ' + bdi(GYM.next) + ' — ' + GYM.nextName + '</div>' +
+        '<div class="g-hmeta">' + bdi(n) + ' تمارين · آخر مرة ' + GYM.last + ' · متأخرة ' + bdi(GYM.lateDays) + ' أيام من ' + GYM.carriedFrom + '</div>' +
+      '</div><div class="g-badge"><div class="n">' + bdi(GYM.cycle.done + '/' + GYM.cycle.total) + '</div><div class="l">خلصت</div></div></div>' +
+      '<div class="g-prog"><span class="l">الدورة الحالية</span><div class="track"><i class="xpfill" style="width:' + pct + '%"></i></div>' +
+      '<span class="v">' + bdi(GYM.cycle.done + ' / ' + GYM.cycle.total) + '</span></div></section>';
+  }
+
+  function tableHtml(){
+    var rows = rowsFor(GYM.next);
+    var head = '<div class="g-tr g-th"><div>التمرين</div><div>W.U</div><div>سِتات</div><div>تكرارات</div><div>RIR</div><div>راحة</div><div>آخر وزن</div><div>الفرق</div></div>';
+    var body = rows.map(function(r){
+      var ex = r.ex;
+      return '<div class="g-tr">' +
+        '<div class="g-exn">' + ex.n + '</div>' +
+        '<div class="g-num dim">' + bdi(ex.wu) + '</div>' +
+        '<div class="g-num">' + bdi(ex.s) + '</div>' +
+        '<div class="g-num">' + bdi(ex.r) + '</div>' +
+        '<div class="g-num dim">' + (ex.rir ? bdi(ex.rir) : '—') + '</div>' +
+        '<div class="g-num dim">' + bdi(ex.rest) + ' د</div>' +
+        '<div class="g-wt' + (r.none ? ' none' : '') + '">' + r.wt + '</div>' +
+        '<div class="g-delta g-dd ' + r.cls + '">' + r.label + '</div>' +
+        '<div class="g-mob">' +
+          '<span class="gm">W.U <b>' + ex.wu + '</b></span>' +
+          '<span class="gm">سِتات <b>' + ex.s + '</b></span>' +
+          '<span class="gm">تكرارات <b>' + ex.r + '</b></span>' +
+          '<span class="gm">RIR <b>' + (ex.rir || '—') + '</b></span>' +
+          '<span class="gm">راحة <b>' + ex.rest + ' د</b></span>' +
+          '<span class="gm wt">آخر وزن <b>' + r.wt + '</b></span>' +
+          '<span class="g-delta g-dm ' + r.cls + '">' + r.label + '</span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    return '<section class="card sec" style="margin-top:14px">' +
+      '<div class="sec-h"><span class="ic">▤</span><span class="t">تمارين النهارده</span><span class="c">W.U تسخين · RIR آخر عدة قبل الفشل</span></div>' +
+      '<div class="g-tbl">' + head + body + '</div>' +
+      '<div class="g-note">التمارين من ورقة الشضاد · الأوزان من آخر مرة سجلها</div></section>';
+  }
+
+  function progressHtml(){
+    var groups = [], up = 0, flat = 0, down = 0;
+    Object.keys(byKey).forEach(function(k){
+      var arr = byKey[k];
+      if (arr.length < 2) return;
+      var a = arr[arr.length - 2], b = arr[arr.length - 1], d = b.v - a.v;
+      if (d > 0) up++; else if (d < 0) down++; else flat++;
+      groups.push({name: b.n, d: b.d, a: a, b: b, diff: d, u: b.u});
+    });
+    groups.sort(function(x, y){ return y.diff - x.diff; });
+    var rows = groups.map(function(g){
+      var mx = Math.max(g.a.v, g.b.v) * 1.12;
+      var wa = (g.a.v / mx * 100).toFixed(1), wb = (g.b.v / mx * 100).toFixed(1);
+      var cls = g.diff < 0 ? 'bad' : 'b';
+      var dl = g.diff > 0 ? '<span class="g-delta up">+' + g.diff + '</span>'
+        : (g.diff < 0 ? '<span class="g-delta down">' + g.diff + '</span>' : '<span class="g-delta flat">ثابت</span>');
+      return '<div class="g-prow">' +
+        '<div class="g-pn">' + g.name + '<small>' + g.a.dt + ' ← ' + g.b.dt + '</small></div>' +
+        '<div class="g-tag">اليوم ' + bdi(g.d) + '</div>' +
+        '<div class="g-hpair">' +
+          '<div class="g-hb"><div class="g-hbt"><i style="width:' + wa + '%"></i></div><span>' + g.a.v + '</span></div>' +
+          '<div class="g-hb"><div class="g-hbt"><i class="' + cls + '" style="width:' + wb + '%"></i></div><span>' + g.b.v + '</span></div>' +
+        '</div>' +
+        '<div class="g-pw">' + unit(g.u, g.b.v) + '</div>' +
+        dl + '</div>';
+    }).join('');
+    var single = 0;
+    Object.keys(byKey).forEach(function(k){ if (byKey[k].length === 1) single++; });
+    var sess = GYM.sessions.map(function(s){
+      return '<div class="g-li"><div><div class="n">' + s.n + '</div><div class="s">' + s.s + '</div></div>' +
+        '<div class="v">' + bdi(s.dt) + '</div></div>';
+    }).join('');
+    return '<div class="g-stats">' +
+        '<div class="g-stat"><div class="v good">+' + up + '</div><div class="l">أوزان زادت</div></div>' +
+        '<div class="g-stat"><div class="v">' + flat + '</div><div class="l">ثابتة</div></div>' +
+        '<div class="g-stat"><div class="v bad">-' + down + '</div><div class="l">نزلت</div></div>' +
+        '<div class="g-stat"><div class="v">' + bdi(single) + '</div><div class="l">تمرين لسه أول مرة</div></div>' +
+      '</div>' +
+      '<section class="card sec" style="margin-top:14px">' +
+        '<div class="sec-h"><span class="ic">▲</span><span class="t">الأوزان — قبل وبعد</span><span class="c">فوق: قبل · تحت: بعد</span></div>' +
+        (rows || '<div class="g-note">مفيش أوزان متسجلة مرتين لحد دلوقتي</div>') +
+        '<div class="g-note">المقارنة بين آخر تسجيلين لنفس التمرين · ' + bdi(single) + ' تمرين عليه رقم واحد بس</div>' +
+      '</section>' +
+      '<section class="card sec" style="margin-top:14px">' +
+        '<div class="sec-h"><span class="ic">▤</span><span class="t">الجلسات المسجلة</span><span class="c">' + bdi(GYM.sessions.length) + ' جلسة</span></div>' +
+        sess +
+      '</section>';
+  }
+
+  function renderGym(){
+    var root = document.getElementById('view-gym');
+    if (!root || root.getAttribute('data-done')) return;
+    root.innerHTML = heroHtml() + tableHtml() + progressHtml();
+    root.setAttribute('data-done', '1');
+  }
+
+  /* ---------- nav ---------- */
+  var buttons = [].slice.call(document.querySelectorAll('.sbi[data-view]'));
+  function show(view){
+    [].slice.call(document.querySelectorAll('.view')).forEach(function(v){
+      v.classList.toggle('on', v.id === 'view-' + view);
+    });
+    buttons.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-view') === view); });
+    try { localStorage.setItem('system.view', view); } catch (e) { }
+    if (view === 'gym') renderGym();
+    window.scrollTo(0, 0);
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ show(b.getAttribute('data-view')); });
+  });
+  document.getElementById('themebtn2').addEventListener('click', function(){
+    document.getElementById('themebtn').click();
+  });
+  renderGym();
+  var start = 'home';
+  try { start = localStorage.getItem('system.view') || 'home'; } catch (e) { }
+  show(start);
 })();
 
 </script>
