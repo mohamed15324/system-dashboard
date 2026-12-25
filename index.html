@@ -574,8 +574,8 @@ body{font-family:'Cairo','Segoe UI',sans-serif;-webkit-font-smoothing:antialiase
       <div class="sb-sep"></div>
       <div class="sb-mini">
         <div class="m1">الجلسة الجاية</div>
-        <div class="m2">اليوم 4 — صدر وظهر وكتف</div>
-        <div class="m3">بعدها: اليوم 3 — أرجل · متأخرة 3 أيام</div>
+        <div class="m2">اليوم 3 — أرجل</div>
+        <div class="m3">بعدها: اليوم 4 — صدر وظهر وكتف</div>
       </div>
       <button class="sb-foot" id="themebtn2" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>الوضع الليلي</span></button>
     </aside>
@@ -1295,8 +1295,8 @@ var SURAHS=[["الفاتحة", 7, 1], ["البقرة", 286, 8], ["آل عمرا�
 (function(){
   'use strict';
   var GYM = {
-    next: 4, nextName: 'صدر وظهر وكتف', carriedFrom: '21 ديسمبر', lateDays: 3,
-    cycle: {done: 2, total: 5}, last: '9 ديسمبر', afterNext: 3,
+    next: 3, nextName: 'أرجل', carriedFrom: '21 ديسمبر', lateDays: 4,
+    cycle: {done: 3, total: 5}, last: '24 ديسمبر', afterNext: 4,
     days: {
       1: {name: 'ظهر وبايسبس', ex: [
         {k:'cable_y', n:'Cable y raises', wu:2, s:3, r:'8-12', rir:'1-0', rest:'2-3'},
@@ -1372,11 +1372,11 @@ var SURAHS=[["الفاتحة", 7, 1], ["البقرة", 286, 8], ["آل عمرا�
       {k:'calf', n:'Smith standing calf raises', d:3, u:'kg', v:30, dt:'7/12'},
       {k:'lat_raise', n:'Lateral raises machine', d:3, u:'kg', v:10, dt:'7/12'},
       {k:'abs', n:'Cable abs crunches', d:3, u:'pl', v:5, dt:'7/12'},
-      {k:'tbar', n:'T bar machine', d:4, u:'kg', v:40, dt:'9/12'},
+      {k:'tbar', n:'T bar machine', d:4, u:'kg', v:40, dt:'24/12', reps: 9},
       {k:'chest_fly', n:'Chest fly machine', d:4, u:'pl', v:11, dt:'9/12'},
       {k:'lat_pull', n:'Wide grip lat pulldown', d:4, u:'pl', v:9, dt:'9/12'},
       {k:'hi_smith', n:'Smith high incline press', d:4, u:'kg', v:25, dt:'9/12'},
-      {k:'cg_row', n:'Close grip seated row', d:4, u:'pl', v:9, dt:'9/12'},
+      {k:'cg_row', n:'Close grip seated row', d:4, u:'pl', v:10, dt:'24/12'},
       {k:'lat_raise', n:'Lateral raises machine', d:4, u:'kg', v:10, dt:'9/12'},
       {k:'preacher', n:'DB preacher curl', d:4, u:'kg', v:10, dt:'9/12'},
       {k:'pushdown', n:'Rope triceps pushdown', d:4, u:'pl', v:8, dt:'9/12'}
@@ -1388,7 +1388,8 @@ var SURAHS=[["الفاتحة", 7, 1], ["البقرة", 286, 8], ["آل عمرا�
       {dt:'9/12', n:'اليوم 4 · صدر وظهر وكتف', s:'الأوزان مسجلة'},
       {dt:'10/12', n:'اليوم 5 · أرجل كامل', s:'الأوزان مش مسجلة'},
       {dt:'19/12', n:'اليوم 1 · ظهر وبايسبس', s:'الأوزان مش مسجلة'},
-      {dt:'20/12', n:'اليوم 2 · صدر وذراع', s:'الأوزان مش مسجلة'}
+      {dt:'20/12', n:'اليوم 2 · صدر وذراع', s:'الأوزان مش مسجلة'},
+      {dt:'24/12', n:'اليوم 4 · صدر وظهر وكتف', s:'T Bar Machine: 40 كجم × 9 · Close Grip Seated Row: 10 بلاطات'}
     ]
   };
 
@@ -1407,7 +1408,7 @@ var SURAHS=[["الفاتحة", 7, 1], ["البقرة", 286, 8], ["آل عمرا�
       var wt = '—', cls = 'flat', label = 'أول مرة', none = true;
       if (ex.skip) { wt = 'متخطي'; cls = 'flat'; label = '—'; }
       else if (last) {
-        wt = unit(last.u, last.v); none = false;
+        wt = unit(last.u, last.v) + (last.reps ? ' × ' + bdi(last.reps) + ' عدة' : ''); none = false;
         if (prev) {
           var d = last.v - prev.v;
           if (d > 0) { cls = 'up'; label = '+' + d; }
@@ -1486,7 +1487,7 @@ var SURAHS=[["الفاتحة", 7, 1], ["البقرة", 286, 8], ["آل عمرا�
           '<div class="g-hb"><div class="g-hbt"><i style="width:' + wa + '%"></i></div><span>' + g.a.v + '</span></div>' +
           '<div class="g-hb"><div class="g-hbt"><i class="' + cls + '" style="width:' + wb + '%"></i></div><span>' + g.b.v + '</span></div>' +
         '</div>' +
-        '<div class="g-pw">' + unit(g.u, g.b.v) + '</div>' +
+        '<div class="g-pw">' + unit(g.u, g.b.v) + (g.b.reps ? ' × ' + bdi(g.b.reps) + ' عدة' : '') + '</div>' +
         dl + '</div>';
     }).join('');
     var single = 0;
