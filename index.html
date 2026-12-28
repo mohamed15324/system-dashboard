@@ -255,9 +255,14 @@
 /* ===== live app layer (added on top of the approved mock CSS) ===== */
 html,body{background:var(--bg0);min-height:100%}
 body{font-family:'Cairo','Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
-.frame{width:100%;max-width:1440px;margin:0 auto;min-height:100vh;border-radius:0}
+.frame{width:100%;max-width:1680px;margin:0 auto;min-height:100vh;border-radius:0}
 @media (min-width:1500px){
-  .frame{border-radius:20px;margin:18px auto;min-height:calc(100vh - 36px)}
+  .frame{margin:0 auto;border-radius:0;min-height:100vh}
+}
+/* laptop widths: keep the middle column readable instead of squeezing it */
+@media (min-width:1181px) and (max-width:1600px){
+  .sb{flex:0 0 200px}
+  .grid{grid-template-columns:minmax(0,300px) minmax(380px,1fr) minmax(0,336px);gap:12px}
 }
 .track>i,.at>i,.mq-bar>i,.hpbar>i{transition:width .65s cubic-bezier(.2,.8,.2,1)}
 .xpfill,.hpfill{transition:width .65s cubic-bezier(.2,.8,.2,1)}
